@@ -1,0 +1,72 @@
+/* Login em duas metades (mesma ideia do Pontus desktop), em tons de rosé suaves */
+:root{--bg:#f7edef;--bg2:#fcf8f9;--campo:#fff;--linha:#ead9de;--texto:#36242a;--suave:#7f6a71;--cor:#a85a6e;--cor-texto:#fff;--cor-leve:#a85a6e1f;--erro-bg:#fbe4e4;--erro:#9c3434;--ok-bg:#e2f2ea;--ok:#23664a;color-scheme:light}
+:root[data-tema="escuro"]{--bg:#1e181b;--bg2:#251e21;--campo:#2e2529;--linha:#46373d;--texto:#f1e8eb;--suave:#b7a4aa;--cor:#d390a2;--cor-texto:#2b161d;--cor-leve:#d390a22b;--erro-bg:#4a2429;--erro:#ffc4c4;--ok-bg:#1d3a30;--ok:#b9e8d5;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:grid;grid-template-columns:1.1fr minmax(380px,560px);background:var(--bg);color:var(--texto);font:400 15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+aside{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;padding:32px clamp(24px,4vw,56px);border-right:1px solid var(--linha)}
+.marca{position:relative;display:flex;align-items:center;gap:10px;font:700 1.35rem "IBM Plex Sans","Segoe UI",sans-serif;letter-spacing:-.03em}
+.marca img{width:34px;height:34px}
+.palco{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.relogio{text-align:center}
+.relogio b{display:block;font:700 clamp(2.4rem,4.6vw,4.4rem)/1.1 "IBM Plex Sans","Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.relogio span,.rodape{color:var(--suave);font-size:.95rem}
+#risco{width:min(900px,112%,115vh);height:auto;margin-top:-1%;overflow:visible;filter:blur(.6px) drop-shadow(0 6px 18px color-mix(in srgb,var(--cor) 24%,transparent)) drop-shadow(0 0 48px color-mix(in srgb,var(--cor) 22%,transparent));animation:riscar 1.8s cubic-bezier(.45,0,.2,1) both}
+#risco .c1{stop-color:#bf8192}#risco .c2{stop-color:#d899aa}#risco .c3{stop-color:#eac0cb}
+@keyframes riscar{from{clip-path:inset(-30% 110% -30% -20%)}to{clip-path:inset(-30% -20% -30% -20%)}}
+.rodape{position:relative;text-align:center}
+main{display:flex;flex-direction:column;padding:28px clamp(20px,4vw,56px);background:var(--bg2);min-width:0}
+.topo{display:flex;justify-content:flex-end}
+#tema{width:42px;height:42px;border:1px solid var(--linha);border-radius:50%;background:none;color:inherit;display:grid;place-items:center;cursor:pointer}
+svg{width:18px;height:18px}
+.area{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:400px;margin-inline:auto;padding-block:28px}
+.area:has(.cadastro){max-width:480px}
+form{display:flex;flex-direction:column;gap:15px}
+h1{font:700 2.35rem/1.05 "IBM Plex Sans","Segoe UI",sans-serif;letter-spacing:-.045em}
+header p{margin-top:8px;color:var(--suave)}
+header{margin-bottom:6px}
+label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:500;min-width:0}
+input{width:100%;padding:13px 16px;border:1px solid var(--linha);border-radius:12px;background:var(--campo);color:var(--texto);font:400 15px "IBM Plex Sans","Segoe UI",sans-serif;transition:border-color .2s,box-shadow .2s}
+input::placeholder{color:var(--suave);opacity:.65}
+input:focus{outline:0;border-color:var(--cor);box-shadow:0 0 0 4px var(--cor-leve)}
+.com-olho{position:relative;display:block}
+.com-olho input{padding-right:48px}
+.olho{position:absolute;right:6px;top:50%;translate:0 -50%;width:36px;height:36px;border:0;border-radius:8px;background:none;color:var(--suave);display:grid;place-items:center;cursor:pointer}
+.olho[aria-pressed="true"]{color:var(--cor);background:var(--cor-leve)}
+.enviar,.secundario{padding:14px;border-radius:999px;font:600 15px "IBM Plex Sans","Segoe UI",sans-serif;text-align:center;cursor:pointer;transition:translate .15s,filter .2s,background .2s}
+.enviar{margin-top:6px;border:0;background:var(--cor);color:var(--cor-texto)}
+.enviar:hover{translate:0 -1px;filter:brightness(1.05)}
+.secundario{margin-top:-4px;border:1px solid var(--cor);color:var(--cor);text-decoration:none}
+.secundario:hover{background:var(--cor-leve)}
+.voltar{align-self:center;color:var(--cor);font-size:14px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cor);outline-offset:3px}
+nav{display:flex;gap:4px;padding:4px;border:1px solid var(--linha);border-radius:999px;background:var(--campo)}
+nav a{flex:1;padding:9px;border-radius:999px;text-align:center;font-size:13.5px;font-weight:600;color:var(--suave);text-decoration:none}
+nav a.ativo{background:var(--cor-leve);color:var(--cor)}
+.erro,.certo,.nota{padding:11px 14px;border-radius:12px;font-size:13.5px}
+.erro{background:var(--erro-bg);color:var(--erro)}
+.certo{background:var(--ok-bg);color:var(--ok)}
+.nota{border:1px solid var(--linha);background:var(--campo);color:var(--suave)}
+small{text-align:center;color:var(--suave);font-size:12.5px;line-height:1.6}
+/* Cadastro da empresa em duas colunas */
+form.cadastro{display:grid;grid-template-columns:1fr 1fr;align-items:start;column-gap:12px}
+form.cadastro>*{grid-column:1/-1}
+form.cadastro>label:not(.largo){grid-column:auto}
+.cnpj-status{text-align:left;font-size:12px;color:var(--suave)}
+.cnpj-status[data-tipo="ok"]{color:var(--ok)}
+.cnpj-status[data-tipo="erro"]{color:var(--erro)}
+@media(max-width:900px){
+body{display:block}
+aside{position:relative;height:auto;padding-block:20px;border-right:0;border-bottom:1px solid var(--linha)}
+.relogio b{font-size:2rem}
+.relogio span{font-size:.75rem}
+#risco{width:min(340px,92%)}
+.rodape{display:none}
+}
+@media(max-width:520px){form.cadastro>label:not(.largo){grid-column:1/-1}h1{font-size:2rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* sem brilho nem borrão; cantos mais contidos */
+#risco{filter:none}
+input,nav,.enviar,.secundario,#tema{border-radius:8px}
+nav a{border-radius:6px}
+h1{letter-spacing:-.02em}

@@ -1,0 +1,56 @@
+/* Menu no topo, ao centro: a aba escolhida (ou sob o mouse) aumenta e mostra o nome; as outras ficam em ícone */
+@media screen and (min-width:761px){
+ body>aside{position:fixed;left:0;right:0;top:16px;margin:0 auto;z-index:40;width:max-content;max-width:calc(100vw - 24px);height:60px;flex-direction:row;align-items:center;gap:8px;padding:7px 10px;overflow:visible;border-radius:999px;box-shadow:0 10px 28px #25101a40;border:1px solid #e58aa526}
+ body>aside .marca{padding:0 8px 0 12px}
+ body>aside .marca img{display:block}
+ body>aside .marca small{display:none}
+ body>aside nav{flex-direction:row;align-items:center;flex:none;gap:2px}
+ body>aside nav a{gap:0;padding:11px 12px;border-radius:999px;white-space:nowrap;transition:background .2s,padding .25s}
+ body>aside nav a svg{flex:none}
+ body>aside nav a span{max-width:0;opacity:0;overflow:hidden;font-size:14px;line-height:22px;transition:max-width .3s ease,opacity .2s,margin .3s}
+ body>aside nav a.ativo,body>aside nav a:hover,body>aside nav a:focus-visible{padding:11px 16px}
+ body>aside nav a.ativo span,body>aside nav a:hover span,body>aside nav a:focus-visible span{max-width:130px;opacity:1;margin-left:8px}
+ body>aside nav a.ativo{background:#8e1e41;color:#fff;box-shadow:none}
+ body>aside #tema{flex:none;width:40px;height:40px;padding:0;font-size:0;border-radius:50%}
+ body>aside #tema::before{content:"◐";font-size:18px}
+ body>aside #tema:hover{background:#ffffff14;color:#fff}
+ body>main{padding-top:96px}
+}
+/* telas largas: o menu fica na mesma linha do título e da busca */
+@media screen and (min-width:1600px){
+ body>main{padding-top:24px}
+ body>main>header{min-height:48px}
+}
+@media screen and (min-width:761px) and (max-width:900px){
+ body>aside .marca{display:none}
+}
+@media(prefers-reduced-motion:reduce){body>aside *{transition:none!important}}
+/* celular: o mesmo menu flutuante do computador, na base da tela (só ícones; a aba atual fica em destaque) */
+@media screen and (max-width:760px){
+ body>aside{position:fixed;left:0;right:0;top:auto;bottom:calc(10px + env(safe-area-inset-bottom));margin:0 auto;z-index:40;width:max-content;max-width:calc(100vw - 16px);height:auto;flex-direction:row;align-items:center;gap:4px;padding:6px;overflow-x:auto;scrollbar-width:none;border-radius:999px;box-shadow:0 10px 28px #25101a59;border:1px solid #e58aa526}
+ body>aside::-webkit-scrollbar{display:none}
+ body>aside .marca{display:none}
+ body>aside nav{display:flex;flex-direction:row;align-items:center;flex:none;gap:2px}
+ body>aside nav a{flex:none;flex-direction:row;gap:0;padding:7px;border-radius:999px;font-size:0;box-shadow:none}
+ body>aside nav a svg{width:20px;height:20px}
+ body>aside nav a span{display:none}
+ body>aside nav a.ativo{background:#8e1e41;color:#fff;box-shadow:none}
+ body>aside #tema{position:static;order:0;align-self:auto;flex:none;width:34px;height:34px;padding:0;font-size:0;border-radius:50%}
+ body>aside #tema::before{content:"◐";font-size:17px}
+ body>main{padding-bottom:88px}
+}
+.virou-caixa{display:none!important}
+.caixa-equipe{display:flex;flex-direction:column;gap:6px;width:100%;max-width:360px;font-size:13px;color:var(--suave)}
+#pdv .caixa-equipe{margin-top:14px}
+/* logo, perfil e título no canto esquerdo, na mesma linha do menu; busca e avisos à direita */
+@media screen and (min-width:1240px){
+ body>main{padding-top:16px}
+ body>main>header.topbar{min-height:60px;flex-wrap:nowrap}
+ header.topbar>.id-r+div{max-width:calc(50vw - 444px);min-width:0}
+ header.topbar>.id-r+div h1,header.topbar>.id-r+div p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ header.topbar .pesquisa{width:min(330px,calc(50vw - 415px))}
+}
+@media screen and (min-width:1240px) and (max-width:1499px){
+ header.topbar>.id-r+div p{display:none}
+ header.topbar .pesquisa kbd{display:none}
+}

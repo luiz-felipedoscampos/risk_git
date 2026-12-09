@@ -1,0 +1,36 @@
+/* Acabamento: mesma identidade, sem enfeites. Carregado por último. */
+:root,:root[data-tema=claro],:root[data-tema=escuro]{--sombra:none}
+
+/* três tamanhos de canto: caixa, controle e etiqueta */
+main .card,main .carrinho{border-radius:12px;box-shadow:none}
+main input:not([type=radio]):not([type=checkbox]),main select,main .botao,main .seletor .seletor-botao,main .finalizar,#pdv .orcar,#pdv .formas span,#pdv .desc input,main .produto,main .cliente span,main .pessoa span,.exportar summary{border-radius:8px}
+.abas,.us-filtros{border-radius:10px}
+main .abas a,main .abas button,main .abas a.cta,.us-filtros button{border-radius:7px}
+
+/* cores chapadas no lugar de degradês e brilhos */
+.ind.faturamento{background:#7a1a38}
+main .carrinho{background:#4c1428}
+main .abas a.cta,main .abas a.cta.ativo{background:#8e1e41;box-shadow:none}
+main .abas a.cta:hover{transform:none;filter:none;background:#7a1a38}
+.ranking i{background:var(--f0)}
+#linhas .area{display:none}
+#perfil{border:0;box-shadow:none}
+
+/* o número fala sozinho: sem ícone decorativo nem minigráfico */
+.ind .ind-icone,.ind .mini{display:none}
+.ind{position:relative}
+.ind>span{margin-top:0}
+.ind-topo{position:absolute;top:16px;right:16px}
+.ind strong{margin-top:6px;font-variant-numeric:tabular-nums}
+.ind.estoque p{margin-top:6px}
+
+/* nada se mexe sem a pessoa pedir */
+.cards-estoque .card:hover,.id-r:hover{transform:none}
+#grafico .barra,.trilho i,.ranking i{animation:none}
+main .cards-estoque .card.ativo{box-shadow:none}
+main .cards-estoque .card:hover{transform:none}
+
+.seletor i:empty{display:none}
+.seletor .seletor-botao:has(i:empty){padding-left:14px}
+.seletor-rodape span+span{display:none}
+main #pdv .formas span,main #pdv .desc input,main #pdv .orcar{border-radius:8px}

@@ -1,0 +1,28 @@
+/* Filtro próprio (substitui a lista padrão do navegador) */
+.seletor{position:relative;display:block;color:var(--texto);font-weight:400}
+.seletor select.seletor-original{position:absolute;left:12px;bottom:0;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}
+.seletor .seletor-botao{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 14px 6px 7px;background:var(--card);color:var(--texto);border:1px solid var(--borda);border-radius:12px;font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.seletor-botao>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seletor i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#8e1e41;color:#fff;font:600 11px ui-monospace,Consolas,monospace;font-style:normal}
+.seletor-botao i:empty{background:none;border:1px dashed #8e1e4166}
+.seletor-botao em{width:7px;height:7px;border-right:2px solid #8e1e41;border-bottom:2px solid #8e1e41;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.seletor.aberto .seletor-botao em{transform:translateY(2px) rotate(225deg)}
+.seletor .seletor-botao:focus-visible,.seletor.aberto .seletor-botao{outline:3px solid #e58aa5;outline-offset:0}
+.card.vinho .seletor .seletor-botao{background:#fff;color:#22121a;border-color:transparent}
+.seletor-painel{position:absolute;top:calc(100% + 8px);left:0;z-index:30;display:flex;flex-direction:column;gap:8px;width:max(100%,300px);max-width:calc(100vw - 48px);padding:10px;background:#1c0d13;color:#fff;border:1px solid #e58aa54d;border-radius:16px;box-shadow:0 18px 40px #1c0d1366}
+.seletor-painel[hidden],.seletor-erro[hidden]{display:none}
+.seletor .seletor-painel input.seletor-busca{width:100%;padding:10px 12px;background:#ffffff0d;color:#fff;border:1px solid #ffffff1f;border-radius:10px;font:13px ui-monospace,Consolas,monospace;outline:0}
+.seletor .seletor-painel input.seletor-busca:focus{border-color:#e58aa5;outline:0}
+.seletor-busca::placeholder{color:#ffffff80}
+.seletor-lista{display:flex;flex-direction:column;gap:2px;max-height:232px;overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent}
+.seletor-item{display:flex;align-items:center;gap:10px;padding:7px 10px 7px 7px;border-radius:10px;font-size:14px;cursor:pointer;box-shadow:inset 0 0 0 1px transparent}
+.seletor-item>span{flex:1}
+.seletor-item i{background:#ffffff14}
+.seletor-item.marcado{background:#ffffff12;box-shadow:inset 0 0 0 1px #e58aa566}
+.seletor-item[aria-selected=true] i{background:#d2406c}
+.seletor-item[aria-selected=true] em{width:6px;height:11px;margin-right:4px;border-right:2px solid #f08aab;border-bottom:2px solid #f08aab;transform:rotate(45deg)}
+.seletor-nada{padding:14px 10px;font-size:13px;color:#ffffffa6}
+.seletor-rodape{display:flex;justify-content:space-between;gap:12px;padding:8px 4px 0;border-top:1px solid #ffffff14;font:11px ui-monospace,Consolas,monospace;color:#ffffff80}
+.seletor-erro{display:block;margin-top:6px;font-size:12px;color:#c2264f}
+.card.vinho .seletor-erro{color:#ffb3c7}
+.seletor.invalido .seletor-botao{outline:3px solid #ff7a9c}

@@ -1,0 +1,5 @@
+/* Impressão sempre no modo claro, mesmo com o tema escuro ligado */
+@media print{
+ :root,:root[data-tema=claro],:root[data-tema=escuro]{--fundo:#fff;--card:#fff;--borda:#ccc;--texto:#000;--suave:#333;--sombra:none;--azul:#8e1e41;--azul2:#8e1e41;--realce:#fbeef1;color-scheme:light}
+ html,body{background:#fff!important;color:#000}
+}

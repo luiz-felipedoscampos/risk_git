@@ -1,0 +1,14 @@
+/* Tela de produtos: cards de quantidade (filtram o estoque) e cadastro recolhível */
+.cards-estoque{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;flex:none}
+.cards-estoque .card{display:flex;flex-direction:column;gap:4px;margin:0;padding:18px 22px;color:var(--texto);text-decoration:none;transition:transform .15s,border-color .15s}
+.cards-estoque .card:hover{transform:translateY(-2px);border-color:var(--azul2)}
+.cards-estoque span{font-size:13px;font-weight:600;color:var(--suave)}
+.cards-estoque strong{font-size:34px;line-height:1.15;color:var(--azul2);font-variant-numeric:tabular-nums}
+.cards-estoque small{font-size:12.5px;color:var(--suave)}
+.cards-estoque .card.ativo{background:var(--menu);border-color:#e58aa5;box-shadow:inset 0 -4px #8e1e41}
+.cards-estoque .ativo span,.cards-estoque .ativo strong,.cards-estoque .ativo small{color:#fff}
+@media (max-width:900px){.cards-estoque{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cards-estoque .card{padding:14px 16px}}
+.recolhe{padding:16px 22px;flex:none}
+.recolhe summary{cursor:pointer;font-weight:600;color:var(--azul2);list-style:none}
+.recolhe summary::-webkit-details-marker{display:none}
+.recolhe[open] summary{margin-bottom:14px}

@@ -1,0 +1,25 @@
+.us-numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.us-numeros .card{margin:0;padding:18px 22px;display:flex;flex-direction:column;gap:4px}
+.us-numeros small{color:var(--suave);font-size:13px}.us-numeros strong{font-size:26px}
+.us-barra{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+#us-busca{flex:1;min-width:220px;max-width:420px}
+.us-filtros{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--borda)}
+.us-filtros button{padding:8px 16px;border:0;border-radius:999px;background:none;color:var(--suave);font:600 13px inherit;cursor:pointer}
+.us-filtros button.ativo{background:#8e1e41;color:#fff}
+.us-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.us-grade .us{margin:0;display:flex;flex-direction:column;gap:14px}
+.us[hidden]{display:none}
+.us header{display:flex;align-items:center;gap:12px;margin:0;justify-content:flex-start}
+.us header i{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:#8e1e41;color:#fff;font-style:normal;font-weight:700}
+.us header b{display:block;font-size:16px}.us header small{color:var(--suave)}
+.us .selo{align-self:flex-start}
+.us dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+.us dt{font-size:12px;color:var(--suave)}.us dd{margin:0;font-size:14px;font-weight:600}
+.us footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:auto;padding-top:14px;border-top:1px solid var(--borda)}
+.us footer .botao{margin-right:auto;padding:9px 14px;font-size:13px}
+.us footer form{margin:0}
+.grupo{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--azul2);padding-top:6px;border-top:1px solid var(--borda)}
+.us-vazio{text-align:center;color:var(--suave)}
+@media(max-width:800px){.us-numeros{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.us header b{color:var(--texto)}
+.us footer{gap:12px;flex-wrap:nowrap}.us footer .link{font-size:13px;padding:0}.us footer .botao{white-space:nowrap}

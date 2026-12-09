@@ -1,0 +1,39 @@
+/* Menu Exportar e tela de importação de produtos */
+.exportar{position:relative;display:inline-block}
+.exportar summary{list-style:none;user-select:none}
+.exportar summary::-webkit-details-marker{display:none}
+.exportar details>div{position:absolute;right:0;top:calc(100% + 6px);z-index:30;display:flex;flex-direction:column;min-width:200px;padding:6px;background:var(--card);border:1px solid var(--borda);border-radius:14px;box-shadow:0 16px 36px #25101a33}
+.exportar details>div button{background:none;border:0;border-radius:9px;padding:9px 12px;text-align:left;font:inherit;font-size:13.5px;color:var(--texto);cursor:pointer}
+.exportar details>div button:hover{background:var(--realce);color:var(--azul2)}
+.barra-planilha{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap}
+.imp{display:flex;flex-direction:column;gap:16px}
+.imp [hidden]{display:none!important}
+.imp-migalhas{font-size:13px;color:var(--suave)}.imp-migalhas a{color:var(--azul2)}
+.imp-opcao{display:flex;flex-direction:row;gap:12px;align-items:flex-start;cursor:pointer;margin-bottom:14px}
+.imp-opcao input{width:18px;height:18px;padding:0;margin-top:3px;accent-color:#8e1e41;flex:none}
+.imp-opcao span{display:flex;flex-direction:column;color:var(--texto);font-size:14px}.imp-opcao small{color:var(--suave)}
+.soltar{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:220px;padding:24px;text-align:center;border:1px dashed var(--azul2);border-radius:18px;cursor:pointer;overflow:hidden;
+ background:linear-gradient(#8e1e4112 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,#8e1e4112 1px,transparent 1px) 0 0/26px 26px;transition:box-shadow .2s,background-color .2s}
+.soltar:hover,.soltar:focus-visible,.soltar.arrastando{background-color:var(--realce);box-shadow:0 0 0 4px #8e1e4126;outline:0}
+.soltar>i{position:absolute;width:22px;height:22px;border:3px solid #8e1e41}
+.soltar>i:nth-of-type(1){left:10px;top:10px;border-right:0;border-bottom:0;border-radius:7px 0 0}
+.soltar>i:nth-of-type(2){right:10px;top:10px;border-left:0;border-bottom:0;border-radius:0 7px 0 0}
+.soltar>i:nth-of-type(3){left:10px;bottom:10px;border-right:0;border-top:0;border-radius:0 0 0 7px}
+.soltar>i:nth-of-type(4){right:10px;bottom:10px;border-left:0;border-top:0;border-radius:0 0 7px}
+.soltar svg{width:42px;height:42px;color:var(--azul2)}
+.soltar b{font-size:16px}.soltar small{color:var(--suave)}
+.imp-rodape{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:14px}
+.imp .botao:disabled{opacity:.45;cursor:default}
+.imp-arquivo{display:flex;flex-direction:column;gap:10px;padding:12px 14px;border:1px solid var(--borda);border-radius:14px;margin-bottom:10px}
+.imp-arquivo.erro{border-color:#c0392b}
+.imp-arquivo p{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}.imp-arquivo small{color:var(--suave)}
+.imp-colunas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.imp-colunas label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--suave)}
+.imp-cartoes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.imp-cartoes button,.imp-cartoes div{display:flex;flex-direction:column;align-items:flex-start;padding:12px 16px;border:1px solid var(--borda);border-radius:14px;background:var(--card);font:inherit;color:var(--texto);text-align:left}
+.imp-cartoes button{cursor:pointer}.imp-cartoes .ativo{border-color:#8e1e41;box-shadow:inset 0 -4px #8e1e41}
+.imp-cartoes strong{font-size:28px;line-height:1.2;color:var(--azul2)}.imp-cartoes span{font-size:12.5px;color:var(--suave)}
+.imp-selo{padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;background:var(--realce);color:var(--suave)}
+.imp-selo.criar{background:var(--menta);color:var(--tinta-menta)}.imp-selo.atualizar{background:#fdf0d5;color:#7a5200}.imp-selo.erro{background:var(--rosa);color:var(--tinta-rosa)}
+.imp-tabela{max-height:460px;overflow:auto}
+@media(max-width:700px){.imp-cartoes{grid-template-columns:repeat(2,minmax(0,1fr))}}

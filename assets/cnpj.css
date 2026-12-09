@@ -1,0 +1,14 @@
+/* Card de cadastro em vinho e aviso da consulta de CNPJ */
+.card.vinho{background:var(--menu);border-color:#e58aa533;color:#fff}
+.card.vinho h2,.card.vinho label,.card.vinho summary{color:#fff}
+.card.vinho input,.card.vinho select{background:#fff;color:#22121a;border-color:transparent;color-scheme:light}
+.card.vinho input:focus,.card.vinho select:focus{outline:3px solid #e58aa5}
+.card.vinho .botao{background:#8e1e41;color:#fff}
+.card.vinho .botao.sec{background:none;border:1px solid rgba(255,255,255,.5);color:#fff}
+.cnpj-status{font-size:12px;line-height:1.35;color:var(--suave)}
+.cnpj-status[data-tipo="ok"]{color:#2f7d57;font-weight:600}
+.cnpj-status[data-tipo="erro"]{color:var(--tinta-rosa);font-weight:600}
+.card.vinho .cnpj-status{color:var(--menu-texto)}
+.card.vinho .cnpj-status[data-tipo="ok"]{color:#c4f1d6}
+.card.vinho .cnpj-status[data-tipo="erro"]{color:#ffe08a}
+.grade label:has(.cnpj-status){align-self:start}

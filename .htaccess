@@ -1,0 +1,7 @@
+# Apache/XAMPP: impede acesso direto às pastas internas
+RedirectMatch 403 /(includes|pages|database)/
+
+Options -Indexes
+<FilesMatch "\.(sql|md|json|log|bak|zip|env)$">
+    Require all denied
+</FilesMatch>
